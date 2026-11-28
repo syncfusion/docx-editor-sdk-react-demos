@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/advanced-exporting-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/advanced-exporting/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/auto-save-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/auto-save/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/autoshapes-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/autoshapes/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/bindUI-to-document-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/bindUI-to-document/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/bullets-and-numbering-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/bullets-and-numbering/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/character-formatting-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/character-formatting/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/chart-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/chart/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/colorpicker-customization-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/colorpicker-customization/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/comments-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/comments/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/compare-documents-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/compare-documents/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/content-navigation-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/content-navigation/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/custom-context-menu-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/custom-context-menu/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/default-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/default/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/document-list-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/document-list/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/document-protection-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/document-protection/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/form-fields-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/form-fields/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/headers-and-footers-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/headers-and-footers/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/heading-navigation-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/heading-navigation/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/insert-templates-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/insert-templates/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/links-and-bookmarks-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/links-and-bookmarks/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/mail-merge-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/mail-merge/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/multiple-columns-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/multiple-columns/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/notes-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/notes/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/paragraph-formatting-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/paragraph-formatting/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/print-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/print/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/ribbon-customization-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/ribbon-customization/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/right-to-left-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/right-to-left/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/ruler-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/ruler/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/section-formatting-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/section-formatting/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/spell-check-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/spell-check/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/styles-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/styles/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/table-formatting-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/table-formatting/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/table-of-contents-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/table-of-contents/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/toolbar-customization-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/toolbar-customization/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/track-changes-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/track-changes/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/web-layout-functional/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+   <url>
+   <loc>https://ej2.syncfusion.com/react/demos/document-editor/web-layout/index.html</loc>
+   <lastmod>2026-11-27</lastmod>
+   </url>
+  
+  </urlset>
