@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { DocumentEditorContainerComponent, Toolbar, Ribbon } from '@syncfusion/ej2-react-documenteditor';
@@ -767,7 +768,7 @@ L10n.load({
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
 export class RightToLeftView extends SampleBase {
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     toolbarOptions = [

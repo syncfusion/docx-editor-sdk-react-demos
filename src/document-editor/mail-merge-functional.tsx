@@ -17,7 +17,7 @@ const MailMerge = () => {
         rendereComplete();
     }, [])
     let hostUrl: string =
-        "http://localhost:62529/api/documenteditor/";
+        "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef<DocumentEditorContainerComponent>(null);
     let titleBar: TitleBar;
     const onWrapText = (text: string): string => {
@@ -258,7 +258,7 @@ const MailMerge = () => {
                 // let inActiveDiv:HTMLElement = document.getElementById('popup-overlay');
                 showHideWaitingIndicator(true);
                 let baseUrl: string =
-                    "http://localhost:62529/api/documenteditor/MailMerge";
+                    "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/MailMerge";
                 let httpRequest: XMLHttpRequest = new XMLHttpRequest();
                 httpRequest.open("POST", baseUrl, true);
                 httpRequest.setRequestHeader(

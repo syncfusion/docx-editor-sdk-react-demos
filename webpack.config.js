@@ -1,5 +1,7 @@
+var webpack = require('webpack');
+
 module.exports = {
-    mode : 'development',
+    mode: process.env.BRANCH_NAME ? process.env.BRANCH_NAME === 'master' || process.env.BRANCH_NAME.startsWith('hotfix-') ? 'production' : 'development' : 'development',
     entry: { 'src/common/index.js': './src/common/index.js' },
     optimization: {
         splitChunks: {
@@ -22,26 +24,29 @@ module.exports = {
     module: {
         rules: [
             {
+                test: /ej2-navigations[\\/]src[\\/]tab[\\/]tab\.js$/,
+                loader: require.resolve('./build-loaders/tab-nested-fix.js'),
+            },
+            {
                 test: /\.css$/,
                 use: [
-                    'style-loader',
+                    require.resolve('style-loader'),
                     {
-                        loader: 'css-loader',
+                        loader: require.resolve('css-loader'),
                         options: {
                             importLoaders: 1,
                             url: false
                         },
                     },
-                    {
-                        loader: 'postcss-loader',
-                        options: {
-                            postcssOptions: {
-                                ident: 'postcss', // https://webpack.js.org/guides/migrating/#complex-options
-                            }
-                        },
-                    },
                 ],
             },
         ]
-    }
+    },
+    plugins: [
+        new webpack.DefinePlugin({
+            'process.env': {
+                NODE_ENV: JSON.stringify('production')
+            }
+        })
+    ]
 }

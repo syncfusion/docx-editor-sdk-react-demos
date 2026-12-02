@@ -1,15 +1,17 @@
 import * as React from 'react';
+import 'react-dom';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
 import { SampleBase } from '../common/sample-base';
 import './default.component.css';
 import { gridData } from './word-data';
+import '@syncfusion/ej2-react-buttons';
 import { DocumentEditorContainerComponent, Toolbar } from '@syncfusion/ej2-react-documenteditor';
 import { TitleBar } from './title-bar';
 import { defaultDocument, characterFormat, paragraphFormat, styles, weblayout } from './data';
 DocumentEditorContainerComponent.Inject(Toolbar);
 export class DocumentList extends SampleBase {
     dialogInstance;
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     constructor(props) {

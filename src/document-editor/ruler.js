@@ -30,7 +30,7 @@ var Ruler = /** @class */ (function (_super) {
     __extends(Ruler, _super);
     function Ruler() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         // function to handle the CheckBox change event
         _this.onChange = function (args) {
             _this.container.documentEditorSettings.showRuler = args.checked;

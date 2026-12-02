@@ -1,13 +1,4 @@
 "use strict";
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.toggleLeftPane = exports.sampleOverlay = exports.removeOverlay = exports.isLeftPaneOpen = exports.viewMobilePropPane = exports.processDeviceDependables = exports.setSbLink = exports.setResponsiveElement = exports.sidebar = exports.selectedTheme = void 0;
 var client_1 = require("react-dom/client");
@@ -58,13 +49,6 @@ var isTablet = window.matchMedia('(min-width:600px) and (max-width: 850px)').mat
  */
 var isPc = window.matchMedia('(min-width:850px)').matches;
 var resizeManualTrigger = false;
-//dropdown rendered flag
-var dropdownsRendered = false;
-//events bound flag
-var eventsBound = false;
-//mount samples flag
-var leftPaneRoot = null;
-var tabRoot = null;
 /**
  * Themes to be redirect
  */
@@ -122,7 +106,8 @@ else {
         showBackdrop: false,
         closeOnDocumentClick: false,
         enableGestures: false,
-        change: resizeFunction
+        change: resizeFunction,
+        created: resizeFunction
     });
     exports.sidebar.appendTo('#left-sidebar');
 }
@@ -133,7 +118,10 @@ openNew.appendTo('.sb-nextjs-wrapper');
 /**
  * constant to process the sample url
  */
+var urlRegex = /(npmci\.syncfusion\.com|ej2\.syncfusion\.com)(\/)(development|production)*/;
+var sampleRegex = /#\/(([^\/]+\/)+[^\/\.]+)/;
 var sbArray = ['angular', 'nextjs', 'typescript', 'javascript', 'aspnetcore', 'aspnetmvc', 'vue', 'blazor'];
+var sbObj = { 'angular': 'angular', 'nextjs': 'nextjs', 'typescript': '', 'javascript': 'javascript', 'vue': 'vue', 'blazor': 'blazor' };
 /**
  * constant for search operations
  */
@@ -193,123 +181,30 @@ loadTheme(exports.selectedTheme);
  * SB Switch Link Updation
  */
 function setSbLink() {
-    var hrefLink = location.hash.split('/').slice(2);
-    var component = hrefLink[0];
-    var ej2PlatformHash = "#/".concat(exports.selectedTheme, "/").concat(hrefLink.join('/'));
-    var ej2NextjsLink = "".concat(exports.selectedTheme, "/").concat(hrefLink.join('/'));
-    if (ej2PlatformHash.endsWith('.html')) {
-        ej2PlatformHash = ej2PlatformHash.replace('.html', '');
-    }
-    var sdkPlatforms = {
-        angular: 'angular', nextjs: 'nextjs', javascript: 'javascript-es5', vue: 'vue', typescript: 'javascript', aspnetcore: 'asp-net-core',
-        aspnetmvc: 'asp-net-mvc', blazor: 'blazor-server'
-    };
-    var baseUrl = location.href.split('#')[0];
-    if (baseUrl.endsWith('react/')) {
-        baseUrl = baseUrl.replace('react/', '');
-    }
-    else {
-        var components = { 'spreadsheet': 'spreadsheet-editor', 'pdfviewer': 'pdf-viewer', 'document-editor': 'docx-editor', 'pdf': 'pdf', 'word': 'word', 'excel': 'excel', 'powerpoint': 'powerpoint', 'pptx-editor': 'pptx-editor' };
-        baseUrl = "https://document.syncfusion.com/demos/".concat(components[component], "/");
-    }
-    var nextjsBtn = document.querySelector('.sb-nextjs-wrapper a');
-    if (nextjsBtn) {
-        nextjsBtn.href = baseUrl + 'nextjs/' + ej2NextjsLink;
-    }
-    var nextjsBtnMobile = document.querySelector('.sb-nextjs-mobile-wrapper a');
-    if (nextjsBtnMobile) {
-        nextjsBtnMobile.href = baseUrl + 'nextjs/' + ej2NextjsLink;
-    }
-    for (var i = 0, len = sbArray.length; i < len; i++) {
-        var sb = sbArray[i];
+    var hrefLink = location.hash.split('/').slice(1);
+    var href = location.href = '#/' + exports.selectedTheme + '/' + hrefLink.slice(1).join('/');
+    var link = href.match(urlRegex);
+    var sample = href.match(sampleRegex);
+    for (var _i = 0, sbArray_1 = sbArray; _i < sbArray_1.length; _i++) {
+        var sb = sbArray_1[_i];
         var ele = (0, ej2_base_1.select)('#' + sb);
-        var sampleUrl = "".concat(baseUrl).concat(sdkPlatforms[sb], "/");
-        if ((component === 'pdf' || component === 'word' || component === 'excel' || component === 'powerpoint') && ['angular', 'typescript', 'vue', 'javascript'].indexOf(sb) === -1) {
-            if (ele) {
-                ele.parentElement.style.display = 'none';
-            }
-            continue;
-        }
-        if ((component === 'pdf' || component === 'word' || component === 'excel' || component === 'powerpoint') && ['angular', 'typescript', 'vue', 'javascript'].indexOf(sb) !== -1) {
-            var hashPath = ej2PlatformHash;
-            // Convert sample name to camelCase for TS and JavaScript
-            if ((sb === 'typescript' || sb === 'javascript') && (component === 'pdf' || component === 'word')) {
-                var sampleName = hrefLink[1];
-                var camelCaseSample = sampleName.replace(/-([a-z])/g, function (_, char) { return char.toUpperCase(); });
-                var updatedHrefLink = __spreadArray([], hrefLink, true);
-                updatedHrefLink[1] = camelCaseSample;
-                hashPath = "#/".concat(exports.selectedTheme, "/").concat(updatedHrefLink.join('/'));
-            }
-            sampleUrl = "https://document.syncfusion.com/demos/document-library/".concat(sdkPlatforms[sb], "/").concat(hashPath);
-            if (sb === 'typescript' || sb === 'vue' || sb === 'javascript') {
-                sampleUrl += '.html';
-            }
-            if (ele) {
-                ele.href = sampleUrl;
-            }
-            continue;
-        }
-        if ((component === 'pptx-editor') && ['angular', 'typescript', 'vue', 'javascript', 'aspnetcore', 'aspnetmvc'].indexOf(sb) === -1) {
-            if (ele) {
-                ele.parentElement.style.display = 'none';
-            }
-            continue;
-        }
-        if (sb === 'aspnetcore') {
-            sampleUrl += "".concat(component === 'document-editor' ? 'documenteditor' : (component === 'pptx-editor' ? 'pptxeditor' : component), "/default");
-            if (component === 'spreadsheet') {
-                sampleUrl += 'functionalities';
-            }
-            else if (component === 'pdf') {
-                sampleUrl = 'https://document.syncfusion.com/demos/javascript/pdf/default';
-            }
-            else if (component === 'word') {
-                sampleUrl = 'https://document.syncfusion.com/demos/javascript/word/helloWorld';
-            }
-            else if (component === 'excel') {
-                sampleUrl = 'https://document.syncfusion.com/demos/javascript/excel/create';
-            }
-            else if (component === 'powerpoint') {
-                sampleUrl = 'https://document.syncfusion.com/demos/javascript/powerpoint/create-presentation';
-            }
-        }
-        else if (sb === 'aspnetmvc') {
-            sampleUrl += component === 'document-editor' ? 'documenteditor' : (component === 'pptx-editor' ? 'pptxeditor' : component);
-            if (component === 'pdfviewer' || component === 'pptx-editor') {
-                sampleUrl += '/default';
-            }
-            else {
-                sampleUrl += '/defaultfunctionalities';
-            }
-        }
-        else if (sb === 'blazor') {
-            if (component === 'spreadsheet') {
-                sampleUrl += 'spreadsheet/overview';
-            }
-            else {
-                if (component === 'pdfviewer') {
-                    sampleUrl += 'default';
-                }
-                else if (component === 'pptx-editor') {
-                    sampleUrl += 'pptx-editor';
-                    sampleUrl += '/default-functionalities';
-                }
-                else {
-                    sampleUrl += 'document-editor';
-                    sampleUrl += '/default-functionalities';
-                }
-            }
+        if (sb === 'aspnetcore' || sb === 'aspnetmvc') {
+            ele.href = sb === 'aspnetcore' ? 'https://ej2.syncfusion.com/aspnetcore/' : 'https://ej2.syncfusion.com/aspnetmvc/';
         }
         else if (sb === 'nextjs') {
-            sampleUrl += ej2NextjsLink;
+            ele.href = 'https://ej2.syncfusion.com/nextjs/demos/' + sample[1];
+        }
+        else if (sb === 'blazor') {
+            ele.href = 'https://blazor.syncfusion.com/demos/';
+        }
+        else if (sb === 'vue' && location.href.includes('grid/overview')) {
+            ele.href = ((link) ? ('http://' + link[1] + '/' + (link[3] ? (link[3] + '/') : '')) : ('https://ej2.syncfusion.com/')) + 'vue/demos/#/' + exports.selectedTheme + '/grid/grid-overview.html';
         }
         else {
-            sampleUrl += ej2PlatformHash;
-            if (sb === 'typescript' || sb === 'vue' || sb === 'javascript') {
-                sampleUrl += '.html';
-            }
+            ele.href = ((link) ? ('http://' + link[1] + '/' + (link[3] ? (link[3] + '/') : '')) :
+                ('https://ej2.syncfusion.com/')) + (sbObj[sb] ? (sb + '/') : '') +
+                'demos/#/' + (sample ? (sample[1] + (sb !== 'typescript' ? '' : '.html')) : '');
         }
-        ele.href = sampleUrl;
     }
 }
 exports.setSbLink = setSbLink;
@@ -333,9 +228,6 @@ function changeMouseOrTouch(str) {
  * Render Sample Browser Popups
  */
 function renderSbPopups() {
-    if (dropdownsRendered) {
-        return;
-    }
     switcherPopup = new ej2_react_popups_1.Popup(document.getElementById('sb-switcher-popup'), {
         relateTo: (0, ej2_base_1.select)('.sb-header-text-right'), position: { X: 'left' },
         collision: { X: 'flip', Y: 'flip' },
@@ -376,7 +268,7 @@ function renderSbPopups() {
     switcherPopup.hide();
     themeSwitherPopup.hide();
     themeDropDown = new ej2_react_dropdowns_1.DropDownList({
-        index: themeCollection.indexOf(exports.selectedTheme),
+        index: themeCollection.indexOf(exports.selectedTheme.split('-')[0]),
         change: function (e) {
             if (exports.selectedTheme.includes('-dark') && !e.value.includes('highcontrast')) {
                 switchTheme(e.value + '-dark');
@@ -428,7 +320,6 @@ function renderSbPopups() {
         iconCss: 'sb-icons sb-icon-Next',
         cssClass: 'e-flat', iconPosition: 'Right'
     }, '#mobile-next-sample');
-    dropdownsRendered = true;
 }
 function closeRightSidebar(args) {
     var targetEle = args.event ? args.event.target : null;
@@ -436,15 +327,11 @@ function closeRightSidebar(args) {
         args.cancel = true;
 }
 function processDeviceDependables() {
-    var desktopSetting = (0, ej2_base_1.select)('.sb-desktop-setting');
-    if (!desktopSetting) {
-        return;
-    }
     if (ej2_base_1.Browser.isDevice) {
-        desktopSetting.classList.add('sb-hide');
+        (0, ej2_base_1.select)('.sb-desktop-setting').classList.add('sb-hide');
     }
     else {
-        desktopSetting.classList.remove('sb-hide');
+        (0, ej2_base_1.select)('.sb-desktop-setting').classList.remove('sb-hide');
     }
 }
 exports.processDeviceDependables = processDeviceDependables;
@@ -457,43 +344,18 @@ function changeTheme(e) {
     var themeName = target.id;
     var newTheme = (exports.selectedTheme.includes('-dark') && !themeName.includes('highcontrast')) ? (themeName + '-dark') : themeName;
     switchTheme(newTheme);
-    var imageEditorElem = document.querySelector(".e-image-editor");
-    if (imageEditorElem != null) {
-        var imageEditor = (0, ej2_base_1.getComponent)(document.getElementById(imageEditorElem.id), 'image-editor');
-        imageEditor.theme = themeName;
-    }
     // loadTheme(themeName);
 }
-function parseTheme(themeRaw) {
-    return themeRaw.includes('_') ? themeRaw.replace('_', '.') : themeRaw;
-}
-function persistTheme(theme) {
-    localStorage.setItem('selectedTheme', theme);
-    exports.selectedTheme = theme;
-}
-function updateHash(theme, samplePath) {
-    if (samplePath === void 0) { samplePath = ''; }
-    var newHash = "#/".concat(theme, "/").concat(samplePath);
-    if (location.hash !== newHash) {
-        location.hash = newHash;
+function switchTheme(str) {
+    str = str.includes('_') ? str.replace('_', '.') : str;
+    var hash = location.hash.split('/');
+    if (hash[1] !== str) {
+        hash[1] = str;
+        location.hash = hash.join('/');
+        localStorage.setItem('ej2-switch', (0, ej2_base_1.select)('.active', exports.setResponsiveElement).id);
+        location.reload();
+        setSbLink();
     }
-}
-function highlightActiveTheme(base) {
-    var _a, _b;
-    (_a = themeList.querySelector('.active')) === null || _a === void 0 ? void 0 : _a.classList.remove('active');
-    (_b = themeList.querySelector("#".concat(base))) === null || _b === void 0 ? void 0 : _b.classList.add('active');
-}
-function switchTheme(themeRaw) {
-    var theme = parseTheme(themeRaw);
-    persistTheme(theme);
-    var parts = location.hash.replace(/^#\//, '').split('/');
-    if (parts[0] !== theme) {
-        parts[0] = theme;
-        location.hash = '#/' + parts.join('/');
-    }
-    loadTheme(theme);
-    location.reload();
-    setSbLink();
 }
 searchOverlay.addEventListener('click', searchOverlayClick);
 function searchOverlayClick() {
@@ -579,10 +441,6 @@ function resetInput(arg) {
  * Binding events for sample browser operations
  */
 function bindEvents() {
-    if (eventsBound) {
-        return;
-    }
-    eventsBound = true;
     document.getElementById('sb-switcher').addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -957,74 +815,45 @@ function processResize(e) {
     if (isVisible('.sb-mobile-overlay')) {
         removeMobileOverlay();
     }
-    var spreadsheetControl = rightPane && rightPane.querySelector('.e-control.e-spreadsheet');
-    if (spreadsheetControl) {
-        var ssObject = (0, ej2_base_1.getComponent)(spreadsheetControl, 'spreadsheet');
-        if (ssObject) {
-            ssObject.resize();
-        }
-    }
-}
-function applyBodyClass(theme) {
-    var base = theme.replace('-dark', '');
-    var isDark = theme.endsWith('-dark');
-    document.body.className = "e-view ".concat(base).concat(isDark ? '-dark' : '', " e-lib e-touch");
 }
 /**
  * Theme Loading
  */
-function loadTheme(themeRaw) {
-    var theme = themesToRedirect.includes(themeRaw) ? 'tailwind3' : themeRaw;
-    persistTheme(theme);
-    var base = theme.replace('-dark', '');
-    var isDark = theme.endsWith('-dark');
-    applyBodyClass(theme);
-    highlightActiveTheme(base);
-    var cssName = theme.includes('bootstrap5')
-        ? theme.replace('bootstrap5', 'bootstrap5.3')
-        : theme;
-    var href = "./styles/".concat(cssName, ".css");
-    var linkEl = document.getElementById('themelink');
-    if (linkEl) {
-        linkEl.onload = function () {
-            renderSbPopups();
-            bindEvents();
-            elasticlunr.clearStopWords();
-            searchInstance = elasticlunr.Index.load(searchJson);
-            // createRoot(document.getElementById('left-pane-component')!).render(<LeftPane />);
-            // setTimeout(() => {
-            //   setSelectList();
-            //   createRoot(document.getElementById('tab-component')!).render(<Content />);
-            //   if (!isMobile) {
-            //     document.querySelector('.sb-right-pane')!.scrollTop = 0;
-            //   }
-            // }, 100);
-            //refreshCurrentControl();
-            mountSamples();
-        };
-        linkEl.href = href;
-    }
-}
-function mountSamples() {
-    if (!leftPaneRoot) {
-        var host = document.getElementById('left-pane-component');
-        if (host) {
-            leftPaneRoot = (0, client_1.createRoot)(host);
+function loadTheme(theme) {
+    theme = themesToRedirect.indexOf(theme) !== -1 ? 'tailwind3' : theme;
+    var body = document.body;
+    if (body.classList.length > 0) {
+        for (var _i = 0, themeCollection_1 = themeCollection; _i < themeCollection_1.length; _i++) {
+            var themeItem = themeCollection_1[_i];
+            body.classList.remove(themeItem);
         }
     }
-    if (leftPaneRoot) {
-        leftPaneRoot.render(React.createElement(leftpane_1.LeftPane, null));
-    }
-    if (!tabRoot) {
-        var host = document.getElementById('tab-component');
-        if (host) {
-            tabRoot = (0, client_1.createRoot)(host);
-        }
-    }
-    if (tabRoot) {
-        tabRoot.render(React.createElement(component_content_1.Content, { key: exports.selectedTheme })); // key forces remount when theme changes
-    }
-    setTimeout(function () { return (0, leftpane_1.setSelectList)(); }, 100);
+    body.classList.add(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5_3') : theme);
+    var activeTheme = theme.replace('-dark', '');
+    themeList.querySelector('#' + activeTheme).classList.add('active');
+    var ajax = new ej2_base_1.Ajax('./styles/' + (theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme) + '.css', 'GET', true);
+    ajax.send().then(function (result) {
+        var doc = document.getElementById('themelink');
+        doc.innerHTML = result;
+        exports.selectedTheme = theme;
+        //renderPopups
+        renderSbPopups();
+        bindEvents();
+        /**
+         * load elastic lunr
+         */
+        elasticlunr.clearStopWords();
+        searchInstance = elasticlunr.Index.load(searchJson);
+        (0, client_1.createRoot)(document.getElementById('left-pane-component')).render(React.createElement(leftpane_1.LeftPane, null));
+        setTimeout(function () {
+            (0, leftpane_1.setSelectList)();
+            //removeOverlay();
+            (0, client_1.createRoot)(document.getElementById('tab-component')).render(React.createElement(component_content_1.Content, null));
+            if (!isMobile) {
+                document.querySelector('.sb-right-pane').scrollTop = 0;
+            }
+        }, 400);
+    });
 }
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/src/service-worker.js');
@@ -1033,132 +862,21 @@ if ('serviceWorker' in navigator) {
  *  themeChangebutton
  */
 function ThemeChangeButton() {
-    var getInitialTheme = function () {
-        var parts = location.hash.replace(/^#\//, '').split('/');
-        return parts[0] || localStorage.getItem('selectedTheme') || 'bootstrap5';
+    var _a = (0, react_1.useState)(!exports.selectedTheme.includes('highcontrast')), isVisible = _a[0], setIsVisible = _a[1];
+    var handleButton = function () {
+        var isDark = exports.selectedTheme.includes('-dark');
+        var isNewThemeDark = isDark ? exports.selectedTheme.replace('-dark', '') : (exports.selectedTheme + '-dark');
+        switchTheme(isNewThemeDark);
     };
-    var _a = (0, react_1.useState)(getInitialTheme()), theme = _a[0], setTheme = _a[1];
-    var _b = (0, react_1.useState)(!theme.includes('highcontrast')), isVisible = _b[0], setIsVisible = _b[1];
     (0, react_1.useEffect)(function () {
-        var handleHash = function () {
-            var parts = location.hash.replace(/^#\//, '').split('/');
-            var newTheme = parts[0] || 'bootstrap5';
-            setTheme(newTheme);
-            setIsVisible(!newTheme.includes('highcontrast'));
-            loadTheme(newTheme);
-        };
-        window.addEventListener('load', handleHash);
-        window.addEventListener('hashchange', handleHash);
-        return function () {
-            window.removeEventListener('load', handleHash);
-            window.removeEventListener('hashchange', handleHash);
-        };
-    }, []);
-    var isDark = theme.endsWith('-dark');
-    var label = isDark ? 'LIGHT' : 'DARK';
-    var iconClass = "sb-icons ".concat(isDark ? 'dark-theme' : 'light-theme');
-    return (React.createElement("button", { className: "sb-themeswitch-btn ".concat(!isVisible ? 'hidden' : ''), onClick: toggleDarkMode },
-        React.createElement("span", { className: iconClass }),
-        label));
-}
-function toggleDarkMode() {
-    var parts = location.hash.replace(/^#\//, '').split('/');
-    var current = parts[0] || localStorage.getItem('selectedTheme') || 'bootstrap5';
-    var samplePath = parts.slice(1).join('/');
-    var isDark = current.endsWith('-dark');
-    var base = isDark ? current.slice(0, -5) : current;
-    var newTheme = isDark ? base : "".concat(base, "-dark");
-    persistTheme(newTheme);
-    updateHash(newTheme, samplePath);
-    loadTheme(newTheme);
-    // refreshCurrentControl();
-}
-function refreshCurrentControl() {
-    var demoSection = document.querySelector('.sb-demo-section');
-    if (!demoSection)
-        return;
-    var controls = demoSection.querySelectorAll('.e-control.e-lib');
-    controls.forEach(function (ctrl) {
-        var _a, _b;
-        var instance = (_a = ctrl.ej2_instances) === null || _a === void 0 ? void 0 : _a[0];
-        if (instance &&
-            typeof instance.refresh === 'function' &&
-            ((_b = instance.getModuleName) === null || _b === void 0 ? void 0 : _b.call(instance)) !== 'DashboardLayout') {
-            instance.refresh();
-        }
-    });
+        setIsVisible(!exports.selectedTheme.includes('highcontrast'));
+    }, [exports.selectedTheme]);
+    var buttonClasses = "sb-themeswitch-btn ".concat(!isVisible ? 'hidden' : '');
+    return (React.createElement("button", { className: buttonClasses, onClick: handleButton },
+        React.createElement("span", { className: "sb-icons ".concat(exports.selectedTheme.includes('-dark') ? 'dark-theme' : 'light-theme') }),
+        exports.selectedTheme.includes('-dark') ? 'LIGHT' : 'DARK'));
 }
 if (!isMobile) {
     (0, client_1.createRoot)(document.getElementById('dark-light-content')).render(React.createElement(ThemeChangeButton, null));
     thememode.classList.add('hidden');
 }
-(0, ej2_base_1.select)('.close-button').addEventListener('click', function () {
-    var banner = document.querySelector('.sb-token-header');
-    if (banner) {
-        banner.classList.add('sb-hide');
-    }
-});
-// Canonical URLs Management
-var canonicalUrlsMap = {};
-var canonicalDataLoaded;
-var componentMapping = {
-    "spreadsheet": "spreadsheet-editor",
-    "document-editor": "docx-editor",
-    "pdfviewer": "pdf-viewer",
-    'pptx-editor': 'pptx-editor',
-    "pdf": "pdf",
-    "word": "word",
-    "excel": "excel"
-};
-// Load canonical URLs on app init
-canonicalDataLoaded = fetch('./canonical-urls.json')
-    .then(function (response) { return response.json(); })
-    .then(function (data) {
-    canonicalUrlsMap = data;
-})
-    .catch(function (error) { return console.error('Error loading canonical-urls.json:', error); });
-// Function to update canonical tag based on current hash
-function updateCanonicalTag() {
-    var hash = window.location.hash;
-    var hashParts = hash.replace('#/', '').split('/');
-    if (hashParts.length >= 2) {
-        var componentName = hashParts[1]; // Get component name (e.g., 'grid', 'treegrid')
-        var displaySampleName = hashParts[2] || 'default'; // Get sample folder (e.g., 'default', 'overview', 'column'); fall back to 'default' when missing        
-        var aiControlRegex = /\b(?:ai-(?!assistview\b)[a-z-]+|[a-z-]*smart[a-z-]*|[a-z-]*summariz[a-z-]*)\b/i;
-        var isAiControl = aiControlRegex.test(displaySampleName);
-        if (isAiControl) {
-            var existingLink = document.querySelector('link[rel="canonical"]');
-            if (existingLink && existingLink.parentElement) {
-                existingLink.parentElement.removeChild(existingLink);
-            }
-            return;
-        }
-        var canonicalUrl = '';
-        if ((displaySampleName === 'default' || displaySampleName === 'overview' || (displaySampleName && displaySampleName.indexOf('-overview') !== -1) || (displaySampleName && displaySampleName.indexOf('default-') === 0)) && canonicalUrlsMap[componentName]) {
-            // Use mapped canonical URL for default/overview samples
-            canonicalUrl = canonicalUrlsMap[componentName];
-        }
-        else {
-            // Use self-referenced canonical URL for other samples
-            canonicalUrl = 'https://document.syncfusion.com/demos/' + componentMapping[componentName] + '/react/' + componentName + '/' + displaySampleName + '/';
-        }
-        var canonicalLink = document.querySelector('link[rel="canonical"]');
-        if (!canonicalLink) {
-            canonicalLink = document.createElement('link');
-            canonicalLink.rel = 'canonical';
-            document.head.appendChild(canonicalLink);
-        }
-        canonicalLink.href = canonicalUrl;
-    }
-}
-// Set up hash change listener
-window.addEventListener('hashchange', updateCanonicalTag);
-// Handle initial load - wait for canonical data to load first
-document.addEventListener('DOMContentLoaded', function () {
-    if (window.location.hash) {
-        // Wait for the canonical data to load before updating
-        canonicalDataLoaded.then(function () {
-            updateCanonicalTag();
-        });
-    }
-});

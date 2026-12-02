@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
@@ -6,6 +7,7 @@ import { TitleBar } from './title-bar';
 import './default.component.css';
 import { defaultDocument } from './data';
 import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
+import '@syncfusion/ej2-buttons';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
@@ -14,7 +16,7 @@ const Ruler = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    let hostUrl = "http://localhost:62529/api/documenteditor/";
+    let hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef(null);
     let titleBar;
     const onLoadDefault = () => {

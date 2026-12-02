@@ -23,7 +23,7 @@ var ej2_popups_1 = require("@syncfusion/ej2-popups");
 var ej2_react_buttons_1 = require("@syncfusion/ej2-react-buttons");
 var title_bar_1 = require("./title-bar");
 var data_1 = require("./data");
-var hostUrl = 'http://localhost:62529/api/documenteditor/';
+var hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 var languageData = [
     { text: 'English', value: 1033 },
     { text: 'Spanish', value: 1034 },

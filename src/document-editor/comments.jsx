@@ -1,13 +1,15 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { DocumentEditorContainerComponent, Toolbar, Ribbon } from '@syncfusion/ej2-react-documenteditor';
 import { TitleBar } from './title-bar';
 import { DialogUtility, createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
+import './data';
 import './default.component.css';
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
 export class Comments extends SampleBase {
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     mentionData = [
         { "Name": "Selma Rose", "Eimg": "3", "EmailId": "selma@mycompany.com" },
         { "Name": "Russo Kay", "Eimg": "8", "EmailId": "russo@mycompany.com" },

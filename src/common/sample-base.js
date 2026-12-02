@@ -30,7 +30,7 @@ var SampleBase = /** @class */ (function (_super) {
      */
     SampleBase.prototype.rendereComplete = function () {
     };
-    SampleBase.prototype.componentDidUpdate = function () {
+    SampleBase.prototype.componentWillReceiveProps = function () {
     };
     SampleBase.prototype.componentDidMount = function () {
         var _this = this;
@@ -64,7 +64,6 @@ function updateSampleSection() {
     finalizeContent();
     setTimeout(function () {
         finalizeTab();
-        (0, component_content_1.setIsFinalize)();
     });
 }
 exports.updateSampleSection = updateSampleSection;
@@ -76,7 +75,6 @@ function updateAISampleSection() {
     finalizeContent();
     setTimeout(function () {
         finalizeTab();
-        (0, component_content_1.setIsFinalize)();
     });
 }
 exports.updateAISampleSection = updateAISampleSection;

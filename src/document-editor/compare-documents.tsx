@@ -22,7 +22,7 @@ class CompareDocuments extends React.Component<{}, CompareDocumentsState> {
     //Utilise the correct Service URL where the Import and CompareDocument Web APIs are hosted.
     //If you choose to use localhost, please update the URL below to 'http://localhost:62870/api/DocumentEditor/';
     private serviceUrl: string =
-        'http://localhost:62529/api/documenteditor/';
+        'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 
     constructor(props: {}) {
         super(props);
