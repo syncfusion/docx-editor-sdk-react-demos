@@ -14,7 +14,7 @@ const HeadersAndFootersView = () => {
         rendereComplete();
     }, [])
     let hostUrl: string =
-        "http://localhost:62529/api/documenteditor/";
+        "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container: DocumentEditorContainerComponent;
     let titleBar: TitleBar;
     const onLoadDefault = (): void => {

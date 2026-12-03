@@ -30,7 +30,7 @@ var MailMerge = /** @class */ (function (_super) {
     __extends(MailMerge, _super);
     function MailMerge() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.toolbarOptions = ['New', 'Open', 'Separator', 'Undo',
             'Redo',
             'Separator',
@@ -237,7 +237,7 @@ var MailMerge = /** @class */ (function (_super) {
                 // let waitingPopUp:HTMLElement = document.getElementById('waiting-popup');
                 // let inActiveDiv:HTMLElement = document.getElementById('popup-overlay');
                 _this.showHideWaitingIndicator(true);
-                var baseUrl = 'http://localhost:62529/api/documenteditor/MailMerge';
+                var baseUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/MailMerge';
                 var httpRequest = new XMLHttpRequest();
                 httpRequest.open('POST', baseUrl, true);
                 httpRequest.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');

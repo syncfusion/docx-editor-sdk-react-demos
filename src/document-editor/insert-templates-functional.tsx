@@ -97,7 +97,7 @@ const InsertTemplatesFunctional = () => {
     }, []);
 
     const hostUrl: string =
-        'http://localhost:62529/api/documenteditor/';
+        'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     const [viewTemplateName, setViewTemplateName] = useState("Preview Template");
     const container = useRef<DocumentEditorContainerComponent>(null);
     const listRef = useRef<ListViewComponent>(null);

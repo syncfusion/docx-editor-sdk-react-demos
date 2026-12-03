@@ -26,7 +26,7 @@ var DocumentList = function () {
     var dialogRef = (0, react_1.useRef)(null);
     var containerRef = (0, react_1.useRef)(null);
     var _b = (0, react_1.useState)(false), isDialogOpen = _b[0], setDialogOpen = _b[1];
-    var hostUrl = 'http://localhost:62529/api/documenteditor/';
+    var hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     var titleBar = null;
     function initContainer() {
         if (!containerRef.current)

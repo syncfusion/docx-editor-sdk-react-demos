@@ -97,7 +97,7 @@ var InsertTemplates = /** @class */ (function (_super) {
     __extends(InsertTemplates, _super);
     function InsertTemplates(props) {
         var _this = _super.call(this, props) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.dialogRef = null;
         _this.viewContainerRef = null;
         _this.getSfdtObjectByText = function (searchText) {

@@ -15,7 +15,7 @@ var SectionFormatView = function () {
         (0, sample_base_1.updateSampleSection)();
         rendereComplete();
     }, []);
-    var hostUrl = "http://localhost:62529/api/documenteditor/";
+    var hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     var container;
     var titleBar;
     var onLoadDefault = function () {

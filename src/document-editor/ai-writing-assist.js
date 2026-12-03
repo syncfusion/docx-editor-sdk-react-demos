@@ -14,7 +14,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
             if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
             if (y = 0, t) op = [op[0] & 2, t.value];
             switch (op[0]) {
@@ -309,7 +309,7 @@ function WritingAssist() {
     return (React.createElement(React.Fragment, null,
         React.createElement("div", { id: 'container', style: { height: "100%" } },
             React.createElement("div", { id: "documenteditor_titlebar", className: "e-de-ctn-title" }),
-            React.createElement(ej2_react_documenteditor_1.DocumentEditorContainerComponent, { id: 'DocumentEditor', ref: container, enableToolbar: true, height: '99%', serviceUrl: 'http://localhost:62529/api/documenteditor/', toolbarItems: [
+            React.createElement(ej2_react_documenteditor_1.DocumentEditorContainerComponent, { id: 'DocumentEditor', ref: container, enableToolbar: true, height: '99%', serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/', toolbarItems: [
                     'New', 'Open', 'Separator', toolItem, 'Separator', 'Undo', 'Redo', 'Separator', 'Image', 'Table', 'Hyperlink', 'Bookmark', 'TableOfContents', 'Separator', 'Header', 'Footer', 'PageSetup', 'PageNumber', 'Break', 'InsertFootnote', 'InsertEndnote', 'Separator', 'Find', 'Separator', 'Comments', 'TrackChanges', 'Separator', 'LocalClipboard', 'RestrictEditing', 'Separator', 'FormFields', 'UpdateFields', 'ContentControl'
                 ] },
                 React.createElement(ej2_react_popups_1.DialogComponent, { ref: function (dialogObj) { return dialog = dialogObj; }, id: 'dialog', header: 'Generate Content', showCloseIcon: true, content: document.getElementById("e-de-editable-div"), buttons: [

@@ -16,7 +16,7 @@ const CompareDocumentsFunctional = () => {
     const [showResult, setShowResult] = useState(true);
     const [compareClicked, setCompareClicked] = useState(false);
     const [showRevisions, setShowRevisions] = useState(false);
-    let serviceUrl = 'http://localhost:62529/api/documenteditor/';
+    let serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     const openFileInEditor = async (file, editorRef) => {
         if (file.name.endsWith('.sfdt')) {
             const reader = new FileReader();
