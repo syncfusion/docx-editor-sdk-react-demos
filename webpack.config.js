@@ -28,6 +28,10 @@ module.exports = {
                 loader: require.resolve('./build-loaders/tab-nested-fix.js'),
             },
             {
+                test: /src[\\/]common[\\/]index\.js$/,
+                loader: require.resolve('./build-loaders/license-key.js'),
+            },
+            {
                 test: /\.css$/,
                 use: [
                     require.resolve('style-loader'),

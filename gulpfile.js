@@ -176,7 +176,7 @@ gulp.task('build', gulp.series(function (done) {
 }));
 
 gulp.task('react-build', gulp.series(function (done) {
-    runSequence('copy-assets','create-locale','generate-router','sample-sources','styles','scripts','bundle','cssfile', done);
+    runSequence('copy-assets','create-locale','generate-router','sample-sources','styles','scripts','patch-theme-switch','bundle','cssfile', done);
 }));
 
 
@@ -191,6 +191,12 @@ gulp.task('sample-sources', gulp.series(function (done) {
         '<body class="{{theme}}">\n    <div id=\'sample\'></div>\n</body>\n</html>\n';
     var pkg = JSON.parse(fs.readFileSync('./node_modules/@syncfusion/ej2-base/package.json', 'utf8'));
     stackHtml = stackHtml.replace('{{version}}', pkg.version);
+    var stackSampleBase = "import * as React from 'react';\n\n" +
+        "export class SampleBase extends React.PureComponent {\n" +
+        "    rendereComplete() {\n    }\n" +
+        "    componentDidMount() {\n        setTimeout(() => {\n            this.rendereComplete();\n        });\n    }\n}\n" +
+        "export function updateSampleSection() {\n}\n" +
+        "export function updateAISampleSection() {\n}\n";
     function toJsx(code) {
         return ts.transpileModule(code, { compilerOptions: {
             jsx: ts.JsxEmit.Preserve, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext, importsNotUsedAsValues: 'preserve'
@@ -208,7 +214,9 @@ gulp.task('sample-sources', gulp.series(function (done) {
         var deps = { '@syncfusion/ej2-base': '*', '@syncfusion/ej2-react-base': '*' };
         var body = jsx.replace(/import\s+\*\s+as\s+ReactDOM\s+from\s+['"]react-dom['"];?\n?/, '')
             .replace(/import\s+['"]\.\/[^'"]+\.css['"];?\n?/, "import './index.css';\n")
-            .replace(/(['"])\.\.\/common\/[^'"]+\1/g, "'./common'");
+            .replace(/(['"])\.\.\/common\/sample-base\1/g, "'./sample-base'");
+        // The sample browser's common folder is not part of the StackBlitz project; ship a standalone sample-base instead.
+        stack['sample-base.js'] = stackSampleBase;
         var re = /from\s+['"](\.\/[^'"]+)['"]/g, m;
         while ((m = re.exec(body))) {
             var local = m[1].slice(2);
@@ -225,6 +233,21 @@ gulp.task('sample-sources', gulp.series(function (done) {
         stack['dependencies'] = JSON.stringify(deps);
         fs.writeFileSync(dir + base + '-stack.json', JSON.stringify(stack));
     });
+    done();
+}));
+
+// src/common/index.tsx is final and must not change, so the theme switch fix is applied to the
+// compiled output. switchTheme() calls setSbLink() after location.reload(); setSbLink() rewrites
+// location.href with the previous theme, which undoes the switch. The reloaded page already calls
+// setSbLink() with the new theme, so the extra call is removed. The build fails if the code changes.
+gulp.task('patch-theme-switch', gulp.series(function (done) {
+    var file = './src/common/index.js';
+    var source = fs.readFileSync(file, 'utf8');
+    var pattern = /location\.reload\(\);(\r?\n\s*)setSbLink\(\);/;
+    if (!pattern.test(source)) {
+        throw new Error('patch-theme-switch: switchTheme() not found in ' + file + '; review the patch.');
+    }
+    fs.writeFileSync(file, source.replace(pattern, 'location.reload();'));
     done();
 }));
 

@@ -354,7 +354,6 @@ function switchTheme(str) {
         location.hash = hash.join('/');
         localStorage.setItem('ej2-switch', (0, ej2_base_1.select)('.active', exports.setResponsiveElement).id);
         location.reload();
-        setSbLink();
     }
 }
 searchOverlay.addEventListener('click', searchOverlayClick);
