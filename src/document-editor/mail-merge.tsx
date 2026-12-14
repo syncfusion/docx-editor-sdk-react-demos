@@ -13,7 +13,7 @@ DocumentEditorContainerComponent.Inject(Toolbar);
 
 // tslint:disable:max-line-length
 export class MailMerge extends SampleBase<{}, {}> {
-    private hostUrl: string = 'http://localhost:62529/api/documenteditor/';
+    private hostUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     public container: DocumentEditorContainerComponent;
     public titleBar: TitleBar;
     private toolbarOptions: object = ['New', 'Open', 'Separator', 'Undo',
@@ -112,7 +112,7 @@ export class MailMerge extends SampleBase<{}, {}> {
                 // let waitingPopUp:HTMLElement = document.getElementById('waiting-popup');
                 // let inActiveDiv:HTMLElement = document.getElementById('popup-overlay');
                 this.showHideWaitingIndicator(true);
-                let baseUrl: string = 'http://localhost:62529/api/documenteditor/MailMerge';
+                let baseUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/MailMerge';
                 let httpRequest: XMLHttpRequest = new XMLHttpRequest();
                 httpRequest.open('POST', baseUrl, true);
                 httpRequest.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');

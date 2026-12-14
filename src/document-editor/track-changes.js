@@ -30,7 +30,7 @@ var TrackChanges = /** @class */ (function (_super) {
     __extends(TrackChanges, _super);
     function TrackChanges(props) {
         var _this = _super.call(this, props) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.fileMenuItemClick = function (args) {
             if (args.item.id) {
                 var value = args.item.id;

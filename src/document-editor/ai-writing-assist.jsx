@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { DocumentEditorContainerComponent, Inject, Toolbar } from '@syncfusion/ej2-react-documenteditor';
 import { TitleBar } from "./title-bar";
@@ -219,7 +220,7 @@ function WritingAssist() {
     return (<>
             <div id='container' style={{ height: "100%" }}>
                 <div id="documenteditor_titlebar" className="e-de-ctn-title"></div>
-                <DocumentEditorContainerComponent id='DocumentEditor' ref={container} enableToolbar={true} height='99%' serviceUrl='http://localhost:62529/api/documenteditor/' toolbarItems={[
+                <DocumentEditorContainerComponent id='DocumentEditor' ref={container} enableToolbar={true} height='99%' serviceUrl='https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/' toolbarItems={[
             'New', 'Open', 'Separator', toolItem, 'Separator', 'Undo', 'Redo', 'Separator', 'Image', 'Table', 'Hyperlink', 'Bookmark', 'TableOfContents', 'Separator', 'Header', 'Footer', 'PageSetup', 'PageNumber', 'Break', 'InsertFootnote', 'InsertEndnote', 'Separator', 'Find', 'Separator', 'Comments', 'TrackChanges', 'Separator', 'LocalClipboard', 'RestrictEditing', 'Separator', 'FormFields', 'UpdateFields', 'ContentControl'
         ]}>
                     <DialogComponent ref={dialogObj => dialog = dialogObj} id='dialog' header='Generate Content' showCloseIcon={true} content={document.getElementById("e-de-editable-div")} buttons={[

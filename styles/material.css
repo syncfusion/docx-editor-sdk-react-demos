@@ -59529,6 +59529,7 @@ li.e-separator.e-menu-item.e-excel-separator {
   cursor: grab;
   -ms-flex: none;
       flex: none;
+  text-indent: 0;
   vertical-align: middle;
   margin: 0 8px;
 }
@@ -63213,7 +63214,7 @@ li.e-separator.e-menu-item.e-excel-separator {
 .e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-content {
   padding: 0;
 }
-.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-toolpanel-edit {
+.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body.e-toolpanel-edit {
   display: -ms-flexbox;
   display: flex;
   -ms-flex-direction: column;
@@ -63901,9 +63902,14 @@ tr.e-emptyrow td:not(.e-menu-item):not(.e-editedbatchcell),
 .e-grid.e-toolpanel-enabled .e-toolpanel {
   border-top-color: #e0e0e0;
 }
+.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-content {
+  background: #fff;
+  color: rgba(0, 0, 0, 0.54);
+}
 .e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-strip {
   background: #fff;
   border-left-color: #e0e0e0;
+  color: rgba(0, 0, 0, 0.54);
 }
 .e-grid.e-toolpanel-enabled .e-toolpanel.e-toolpanel-left .e-toolpanel-strip {
   border-right-color: #e0e0e0;
@@ -63926,12 +63932,13 @@ tr.e-emptyrow td:not(.e-menu-item):not(.e-editedbatchcell),
   font-weight: 500;
   text-transform: none;
 }
-.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-item:not(.e-selected),
-.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-item:not(.e-selected) .e-acrdn-header {
+.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-item,
+.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-item .e-acrdn-header,
+.e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-content {
   background: #fff;
+  color: rgba(0, 0, 0, 0.54);
 }
 .e-grid.e-toolpanel-enabled .e-toolpanel .e-toolpanel-body .e-accordion .e-acrdn-content {
-  color: rgba(0, 0, 0, 0.87);
   font-family: "Roboto", "Segoe UI", "GeezaPro", "DejaVu Serif", "sans-serif", "-apple-system", "BlinkMacSystemFont";
   font-size: 13px;
 }
@@ -108926,10 +108933,6 @@ span.e-pv-redaction-opactity-value {
 .e-ribbon-group-overflow-ddb .e-disabled {
   pointer-events: none;
 }
-.e-ribbon.e-rbn .e-disabled:not(.e-btn.e-disabled):not(.e-checkbox-wrapper.e-checkbox-disabled):not(.e-input-group.e-disabled):not(.e-split-btn-wrapper.e-splitbtn-disabled):not(.e-combobox.e-disabled),
-.e-ribbon-group-overflow-ddb .e-disabled:not(.e-btn.e-disabled):not(.e-checkbox-wrapper.e-checkbox-disabled):not(.e-input-group.e-disabled):not(.e-split-btn-wrapper.e-splitbtn-disabled):not(.e-combobox.e-disabled) {
-  opacity: 0.35;
-}
 .e-ribbon.e-rbn .e-input-group,
 .e-ribbon-group-overflow-ddb .e-input-group {
   height: 32px;
@@ -109368,6 +109371,17 @@ span.e-pv-redaction-opactity-value {
 .e-ribbon-group-overflow-ddb.e-rtl .e-ribbon-item:not(:has(.e-ribbon-template)) .e-ribbon-gallery-button {
   border-width: 0 1px 0 0;
   border-radius: 4px 0 0 4px;
+}
+
+.e-ribbon.e-rbn .e-ribbon-group.e-disabled:not(.e-btn.e-disabled):not(.e-checkbox-wrapper.e-checkbox-disabled):not(.e-input-group.e-disabled):not(.e-split-btn-wrapper.e-splitbtn-disabled):not(.e-combobox.e-disabled) {
+  opacity: 0.6;
+}
+.e-ribbon.e-rbn .e-ribbon-item.e-disabled:not(.e-btn.e-disabled):not(.e-checkbox-wrapper.e-checkbox-disabled):not(.e-input-group.e-disabled):not(.e-split-btn-wrapper.e-splitbtn-disabled):not(.e-combobox.e-disabled) {
+  opacity: 1;
+}
+
+.e-ribbon-group-overflow-ddb .e-disabled:not(.e-btn.e-disabled):not(.e-checkbox-wrapper.e-checkbox-disabled):not(.e-input-group.e-disabled):not(.e-split-btn-wrapper.e-splitbtn-disabled):not(.e-combobox.e-disabled) {
+  opacity: 0.6;
 }
 
 .e-ribbon-group-overflow-ddb.e-dropdown-popup:has(.e-ribbon-overflow-target) {
@@ -110388,6 +110402,13 @@ span.e-pv-redaction-opactity-value {
   background: #e0e0e0;
   color: rgba(0, 0, 0, 0.54);
   border-color: unset;
+}
+
+.e-ribbon.e-rbn .e-ribbon-group.e-disabled .e-input-group input.e-input,
+.e-ribbon.e-rbn .e-ribbon-group .e-input-group input.e-input.e-disabled,
+.e-ribbon-group-overflow-ddb .e-ribbon-group.e-disabled .e-input-group input.e-input,
+.e-ribbon-group-overflow-ddb .e-ribbon-group .e-input-group input.e-input.e-disabled {
+  color: rgba(0, 0, 0, 0.38);
 }
 
 .e-ribbon-file-menu.e-dropdown-popup,

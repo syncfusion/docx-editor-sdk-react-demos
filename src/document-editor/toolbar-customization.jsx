@@ -1,4 +1,6 @@
+import 'react-dom';
 import * as React from 'react';
+import 'react-dom';
 import { SampleBase } from '../common/sample-base';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 import { DocumentEditorContainerComponent, Toolbar } from '@syncfusion/ej2-react-documenteditor';
@@ -7,6 +9,7 @@ import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import './default.component.css';
 import { defaultDocument } from './data';
 import { MultiSelectComponent, CheckBoxSelection, Inject } from '@syncfusion/ej2-react-dropdowns';
+import '@syncfusion/ej2-react-buttons';
 DocumentEditorContainerComponent.Inject(Toolbar);
 // tslint:disable:max-line-length
 export class ToolbarCustomization extends SampleBase {
@@ -26,7 +29,7 @@ export class ToolbarCustomization extends SampleBase {
         'Find',
         'LocalClipboard',
         'RestrictEditing'];
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     multiSelect;
     titleBar;

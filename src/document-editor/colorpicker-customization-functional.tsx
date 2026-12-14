@@ -18,7 +18,7 @@ const ColorPickerCustomization = () => {
         rendereComplete();
     }, [])
     let hostUrl: string =
-        "http://localhost:62529/api/documenteditor/";
+        "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef<DocumentEditorContainerComponent>(null);
     let palleteRadio= useRef<RadioButtonComponent>(null);
     let pickerRadio= useRef<RadioButtonComponent>(null);

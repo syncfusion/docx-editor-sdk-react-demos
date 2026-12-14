@@ -1,12 +1,14 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
+import '@syncfusion/ej2-react-grids';
 import './default.component.css';
 import { gridData } from './word-data';
 import { updateSampleSection } from '../common/sample-base';
 import { DocumentEditorContainerComponent, Toolbar } from '@syncfusion/ej2-react-documenteditor';
 import { TitleBar } from './title-bar';
 DocumentEditorContainerComponent.Inject(Toolbar);
+import '@syncfusion/ej2-react-buttons';
 import { defaultDocument, characterFormat, paragraphFormat, styles, weblayout } from './data';
 const DocumentList = () => {
     useEffect(() => {
@@ -24,7 +26,7 @@ const DocumentList = () => {
     const dialogRef = useRef(null);
     const containerRef = useRef(null);
     const [isDialogOpen, setDialogOpen] = useState(false);
-    const hostUrl = 'http://localhost:62529/api/documenteditor/';
+    const hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     let titleBar = null;
     function initContainer() {
         if (!containerRef.current)

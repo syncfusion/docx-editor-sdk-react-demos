@@ -17,7 +17,7 @@ const DocumentEditorAutoSave = () => {
         onLoadDefault();
     }, [])
     let hostUrl: string =
-        "http://localhost:62529/api/documenteditor/";
+        "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef<DocumentEditorContainerComponent>(null);
     let titleBar: TitleBar;
     let contentChanged: boolean = false;

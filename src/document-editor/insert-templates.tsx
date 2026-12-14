@@ -100,7 +100,7 @@ interface State {
 
 export class InsertTemplates extends SampleBase<{}, State> {
     private hostUrl: string =
-        'http://localhost:62529/api/documenteditor/';
+        'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     public container: DocumentEditorContainerComponent;
     public titleBar: TitleBar;
     public listRef: ListViewComponent;

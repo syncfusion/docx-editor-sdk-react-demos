@@ -1,4 +1,5 @@
 import * as React from 'react';
+import 'react';
 import { TitleBar } from './title-bar';
 import './default.component.css';
 import { weblayout } from './data';
@@ -26,7 +27,7 @@ const PARAGRAPHS = [
 class ContentNavigation extends React.Component {
     docxEditorRef = React.createRef();
     titleBar;
-    hostUrl = "http://localhost:62529/api/documenteditor/";
+    hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     createBookmarksTimer;
     constructor(props) {
         super(props);

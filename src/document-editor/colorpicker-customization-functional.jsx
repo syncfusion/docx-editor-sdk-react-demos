@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
@@ -7,6 +8,7 @@ import './default.component.css';
 import { defaultDocument } from './data';
 import { RadioButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
+import '@syncfusion/ej2-buttons';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 DocumentEditorContainerComponent.Inject(Toolbar);
 // tslint:disable:max-line-length
@@ -15,7 +17,7 @@ const ColorPickerCustomization = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    let hostUrl = "http://localhost:62529/api/documenteditor/";
+    let hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef(null);
     let palleteRadio = useRef(null);
     let pickerRadio = useRef(null);

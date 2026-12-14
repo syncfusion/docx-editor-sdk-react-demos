@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
@@ -13,7 +14,7 @@ const CharacterFormatView = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    const hostUrl = "http://localhost:62529/api/documenteditor/";
+    const hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef(null);
     let titleBar;
     const onLoadDefault = () => {

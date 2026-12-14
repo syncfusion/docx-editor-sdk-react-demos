@@ -28,7 +28,7 @@ var Comments = /** @class */ (function (_super) {
     __extends(Comments, _super);
     function Comments() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.mentionData = [
             { "Name": "Selma Rose", "Eimg": "3", "EmailId": "selma@mycompany.com" },
             { "Name": "Russo Kay", "Eimg": "8", "EmailId": "russo@mycompany.com" },

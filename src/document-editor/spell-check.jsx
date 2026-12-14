@@ -6,7 +6,7 @@ import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups'
 import { CheckBoxComponent } from '@syncfusion/ej2-react-buttons';
 import { TitleBar } from './title-bar';
 import { englishSfdt, spanishSfdt } from './data';
-const hostUrl = 'http://localhost:62529/api/documenteditor/';
+const hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 const languageData = [
     { text: 'English', value: 1033 },
     { text: 'Spanish', value: 1034 },

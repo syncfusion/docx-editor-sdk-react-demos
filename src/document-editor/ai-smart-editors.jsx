@@ -1,7 +1,10 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { updateAISampleSection } from '../common/sample-base';
 import { ToastComponent } from '@syncfusion/ej2-react-notifications';
+/* custom code start*/
+/* custom code end*/
 export class SmartEditor extends SampleBase {
     componentDidMount() {
         updateAISampleSection();

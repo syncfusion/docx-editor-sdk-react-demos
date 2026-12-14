@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { DocumentEditorComponent, Print } from '@syncfusion/ej2-react-documenteditor';

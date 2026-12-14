@@ -1,3 +1,4 @@
+import 'react-dom';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
@@ -15,7 +16,7 @@ const AdvancedExportingView = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    let hostUrl = "http://localhost:62529/api/documenteditor/";
+    let hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef(null);
     let titleBar;
     const onLoadDefault = () => {

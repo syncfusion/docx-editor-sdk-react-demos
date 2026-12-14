@@ -9,7 +9,7 @@ import { links } from './data';
 DocumentEditorContainerComponent.Inject(Toolbar,Ribbon);
 // tslint:disable:max-line-length
 export class HyperlinksAndBookmarksView extends SampleBase<{}, {}> {
-    private hostUrl: string = 'http://localhost:62529/api/documenteditor/';
+    private hostUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     public container: DocumentEditorContainerComponent;
     public titleBar: TitleBar;
     public rendereComplete(): void {

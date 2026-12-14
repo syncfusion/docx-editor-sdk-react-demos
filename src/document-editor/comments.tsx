@@ -10,7 +10,7 @@ DocumentEditorContainerComponent.Inject(Toolbar,Ribbon);
 
 // tslint:disable:max-line-length
 export class Comments extends SampleBase<{}, {}> {
-    private hostUrl: string = 'http://localhost:62529/api/documenteditor/';
+    private hostUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     public mentionData: any = [
         { "Name": "Selma Rose", "Eimg": "3", "EmailId": "selma@mycompany.com" },
         { "Name": "Russo Kay", "Eimg": "8", "EmailId": "russo@mycompany.com" },
