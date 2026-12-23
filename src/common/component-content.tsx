@@ -11,6 +11,7 @@ import { viewMobilePropPane, selectedTheme, sampleOverlay, removeOverlay, proces
 import * as samplesJSON from './all-routes';
 import { MyWindow } from './leftpane';
 import { setSelectList } from './leftpane';
+import { runAxeReport } from './accessibility/axe-integration';
 import * as CodeMirror from 'codemirror';
 import 'codemirror/mode/javascript/javascript.js';
 import 'codemirror/mode/jsx/jsx.js';
@@ -384,7 +385,9 @@ function renderSourceTabContent(): void {
     
     let openNew: HTMLFormElement = (select('#openNew') as HTMLFormElement);
     if (openNew) {
-        openNew.href = location.href;
+        const url = new URL(location.href);
+        url.searchParams.set('standalone', 'true');
+        openNew.href = url.toString();
     }
     if (Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {
@@ -647,12 +650,13 @@ export class Content extends React.Component<{}, {}>{
         let hsplitter: string = '<div class="sb-toolbar-splitter sb-custom-item"></div>';
         let openNewTemplate: string = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" role="tab" aria-label="Open new window">' +
             '<div class="sb-icons sb-icon-Popout"></div></a></div>';
+        let wcagTemplate: string = '<button id="wcag-btn" type="button" class="sb-custom-item sb-wcag-section" role="tab" aria-label="Open WCAG accessibility report">WCAG</button>';
         let sampleNavigation: string = '<div class="sb-custom-item sample-navigation"><button id="prev-sample" role="tab" aria-label="Navigate to previous sample" class="sb-navigation-prev">' +
             '<span class="sb-icons sb-icon-Previous"></span></button><button  id="next-sample" role="tab" aria-label="Navigate to next sample" class="sb-navigation-next">' +
             '<span class="sb-icons sb-icon-Next"></span></button></div>';
         let plnrTemplate: string = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text">Edit in StackBlitz</span>';
         let contentToolbarTemplate: string = '<div class="sb-desktop-setting"><button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
-            plnrTemplate + '</button>' + hsplitter + openNewTemplate + hsplitter + '</div>' + sampleNavigation +
+            plnrTemplate + '</button>' + hsplitter + wcagTemplate + hsplitter + openNewTemplate + hsplitter + '</div>' + sampleNavigation +
             '<div class="sb-icons sb-mobile-setting sb-hide"></div>';
 
         this.tabContentToolbar = createElement('div', { className: 'sb-content-toolbar', innerHTML: contentToolbarTemplate });
@@ -695,6 +699,7 @@ export class Content extends React.Component<{}, {}>{
 
         select('#next-sample').addEventListener('click', onNextButtonClick);
         select('#prev-sample').addEventListener('click', onPrevButtonClick);
+        select('#wcag-btn').addEventListener('click', () => { void runAxeReport(); });
         select('.sb-mobile-setting').addEventListener('click', viewMobilePropPane);
         processDeviceDependables();
         setNavButtonState();
@@ -723,6 +728,8 @@ export class Content extends React.Component<{}, {}>{
                             <span className="sb-icons sb-icon-Code"></span><span className="sb-tab-title"> SOURCE </span></div>
                         <div>
                             <span className="sb-icons sb-icon-API"></span><span className="sb-tab-title"> API </span></div>
+                        <div>
+                            <span className="sb-icons sb-icon-Documentation"></span><span className="sb-tab-title"> DOCUMENTATION </span></div>
                     </div>
                     <div className="e-content sb-sample-content-area">
                         <div>
@@ -761,6 +768,10 @@ export class Content extends React.Component<{}, {}>{
                                     <ColumnDirective field='description' headerText='Description' template='#template-description'  width='200'/>
                                 </ColumnsDirective>
                             </GridComponent>
+                        </div>
+                        <div className='sb-docs-section'>
+                            <div className='sb-action-description sb-rightpane-padding'></div>
+                            <div className='description-section sb-rightpane-padding'></div>
                         </div>
 
                     </div>

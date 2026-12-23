@@ -3011,3 +3011,57 @@ RTE toolbar not visible in fullscreen
         top: 54px;
     }
 }
+
+.sb-component-name {
+    position: relative;
+    z-index: 1;
+    min-height: 48px;
+    padding-top: 18px;
+    box-sizing: border-box;
+}
+
+.sb-component-name .sb-sample-text {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.sb-wcag-section {
+    height: 38px;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: #3C78EF;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sb-wcag-section:hover {
+    color: #1783ff;
+}
+
+.e-standalone #left-sidebar,
+.e-standalone #sample-header,
+.e-standalone .sb-left-pane,
+.e-standalone .sb-mobilefooter,
+.e-standalone .sb-footer,
+.e-standalone .sb-bread-crumb,
+.e-standalone .sample-navigation,
+.e-standalone .sb-open-new-wrapper,
+.e-standalone #download-now,
+.e-standalone #pdf-nextjs {
+    display: none !important;
+}
+
+.e-standalone .sample-browser,
+.e-standalone .sb-content,
+.e-standalone .sb-right-pane {
+    left: 0 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+.e-standalone .sb-content {
+    top: 0 !important;
+}

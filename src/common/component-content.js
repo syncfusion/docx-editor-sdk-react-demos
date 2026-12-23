@@ -26,6 +26,7 @@ var ej2_react_notifications_1 = require("@syncfusion/ej2-react-notifications");
 var index_1 = require("./index");
 var samplesJSON = require("./all-routes");
 var leftpane_1 = require("./leftpane");
+var axe_integration_1 = require("./accessibility/axe-integration");
 var CodeMirror = require("codemirror");
 require("codemirror/mode/javascript/javascript.js");
 require("codemirror/mode/jsx/jsx.js");
@@ -384,7 +385,9 @@ function renderSourceTabContent() {
     updatePlunker();
     var openNew = (0, ej2_base_1.select)('#openNew');
     if (openNew) {
-        openNew.href = location.href;
+        var url = new URL(location.href);
+        url.searchParams.set('standalone', 'true');
+        openNew.href = url.toString();
     }
     if (ej2_base_1.Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {
@@ -641,12 +644,13 @@ var Content = /** @class */ (function (_super) {
         var hsplitter = '<div class="sb-toolbar-splitter sb-custom-item"></div>';
         var openNewTemplate = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" role="tab" aria-label="Open new window">' +
             '<div class="sb-icons sb-icon-Popout"></div></a></div>';
+        var wcagTemplate = '<button id="wcag-btn" type="button" class="sb-custom-item sb-wcag-section" role="tab" aria-label="Open WCAG accessibility report">WCAG</button>';
         var sampleNavigation = '<div class="sb-custom-item sample-navigation"><button id="prev-sample" role="tab" aria-label="Navigate to previous sample" class="sb-navigation-prev">' +
             '<span class="sb-icons sb-icon-Previous"></span></button><button  id="next-sample" role="tab" aria-label="Navigate to next sample" class="sb-navigation-next">' +
             '<span class="sb-icons sb-icon-Next"></span></button></div>';
         var plnrTemplate = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text">Edit in StackBlitz</span>';
         var contentToolbarTemplate = '<div class="sb-desktop-setting"><button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
-            plnrTemplate + '</button>' + hsplitter + openNewTemplate + hsplitter + '</div>' + sampleNavigation +
+            plnrTemplate + '</button>' + hsplitter + wcagTemplate + hsplitter + openNewTemplate + hsplitter + '</div>' + sampleNavigation +
             '<div class="sb-icons sb-mobile-setting sb-hide"></div>';
         this.tabContentToolbar = (0, ej2_base_1.createElement)('div', { className: 'sb-content-toolbar', innerHTML: contentToolbarTemplate });
         (0, ej2_base_1.select)('#sb-content-header').appendChild(this.tabContentToolbar);
@@ -681,6 +685,7 @@ var Content = /** @class */ (function (_super) {
         });
         (0, ej2_base_1.select)('#next-sample').addEventListener('click', onNextButtonClick);
         (0, ej2_base_1.select)('#prev-sample').addEventListener('click', onPrevButtonClick);
+        (0, ej2_base_1.select)('#wcag-btn').addEventListener('click', function () { void (0, axe_integration_1.runAxeReport)(); });
         (0, ej2_base_1.select)('.sb-mobile-setting').addEventListener('click', index_1.viewMobilePropPane);
         (0, index_1.processDeviceDependables)();
         setNavButtonState();
@@ -710,7 +715,10 @@ var Content = /** @class */ (function (_super) {
                         React.createElement("span", { className: "sb-tab-title" }, " SOURCE ")),
                     React.createElement("div", null,
                         React.createElement("span", { className: "sb-icons sb-icon-API" }),
-                        React.createElement("span", { className: "sb-tab-title" }, " API "))),
+                        React.createElement("span", { className: "sb-tab-title" }, " API ")),
+                    React.createElement("div", null,
+                        React.createElement("span", { className: "sb-icons sb-icon-Documentation" }),
+                        React.createElement("span", { className: "sb-tab-title" }, " DOCUMENTATION "))),
                 React.createElement("div", { className: "e-content sb-sample-content-area" },
                     React.createElement("div", null,
                         React.createElement("div", { className: 'sb-demo-section' },
@@ -734,7 +742,10 @@ var Content = /** @class */ (function (_super) {
                             React.createElement(ej2_react_grids_1.ColumnsDirective, null,
                                 React.createElement(ej2_react_grids_1.ColumnDirective, { field: 'name', headerText: 'name', template: '#template', width: '180', textAlign: 'Center' }),
                                 React.createElement(ej2_react_grids_1.ColumnDirective, { field: 'type', headerText: 'Type', width: '180' }),
-                                React.createElement(ej2_react_grids_1.ColumnDirective, { field: 'description', headerText: 'Description', template: '#template-description', width: '200' }))))))));
+                                React.createElement(ej2_react_grids_1.ColumnDirective, { field: 'description', headerText: 'Description', template: '#template-description', width: '200' })))),
+                    React.createElement("div", { className: 'sb-docs-section' },
+                        React.createElement("div", { className: 'sb-action-description sb-rightpane-padding' }),
+                        React.createElement("div", { className: 'description-section sb-rightpane-padding' }))))));
     };
     return Content;
 }(React.Component));

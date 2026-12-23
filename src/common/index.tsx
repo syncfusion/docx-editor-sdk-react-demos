@@ -191,7 +191,11 @@ loadTheme(selectedTheme);
  */
 export function setSbLink(): void {
   let hrefLink: string[] = location.hash.split('/').slice(1);
-  let href: string = location.href = '#/' + selectedTheme + '/' + hrefLink.slice(1).join('/');
+  let newHash: string = '#/' + selectedTheme + '/' + hrefLink.slice(1).join('/');
+  if (location.hash !== newHash) {
+    location.hash = newHash;
+  }
+  let href: string = location.href;
   let link: string[] = href.match(urlRegex);
   let sample: string[] = href.match(sampleRegex);
   for (let sb of sbArray) {

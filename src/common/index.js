@@ -182,7 +182,11 @@ loadTheme(exports.selectedTheme);
  */
 function setSbLink() {
     var hrefLink = location.hash.split('/').slice(1);
-    var href = location.href = '#/' + exports.selectedTheme + '/' + hrefLink.slice(1).join('/');
+    var newHash = '#/' + exports.selectedTheme + '/' + hrefLink.slice(1).join('/');
+    if (location.hash !== newHash) {
+        location.hash = newHash;
+    }
+    var href = location.href;
     var link = href.match(urlRegex);
     var sample = href.match(sampleRegex);
     for (var _i = 0, sbArray_1 = sbArray; _i < sbArray_1.length; _i++) {
