@@ -36,7 +36,7 @@ var ContentNavigationFunctional = function () {
     var _a = (0, react_1.useState)(0), activeIndex = _a[0], setActiveIndex = _a[1];
     var _b = (0, react_1.useState)([]), findings = _b[0], setFindings = _b[1];
     var bookmarkRef = (0, react_1.useRef)("");
-    var hostUrl = "http://localhost:62529/api/documenteditor/";
+    var hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     var docxEditorRef = (0, react_1.useRef)(null);
     var titleBar;
     var onCreate = function () {

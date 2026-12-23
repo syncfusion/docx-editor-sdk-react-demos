@@ -34,7 +34,7 @@ const ContentNavigationFunctional = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [findings, setFindings] = useState([]);
     const bookmarkRef = useRef("");
-    const hostUrl = "http://localhost:62529/api/documenteditor/";
+    const hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     const docxEditorRef = useRef(null);
     let titleBar;
     const onCreate = () => {

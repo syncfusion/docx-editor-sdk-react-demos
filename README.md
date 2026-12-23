@@ -1,18 +1,33 @@
-# document-editor-sdk-react-demos
+# document-processing-sdk-react-demos
 
-React sample demos showcasing the Syncfusion Document Editor SDK.
+React sample demos showcasing the Syncfusion Document Libraries.
 
 ## Prerequisites
-
 - Node.js (v18 or later)
+- Gulp CLI
 
 ## To Run the Samples
 
-1. Install dependencies and start the local server:
+### Step 1: Install Dependencies
 
 ```bash
-npm install
-npx serve
+npm install --legacy-peer-deps
 ```
 
-2. Open http://localhost:3000 in your browser to view the demos.
+### Step 2: Start the Local Development Server
+
+```bash
+gulp serve
+```
+
+This command builds the samples and starts the local development server.
+
+### Step 3: Open the Samples in Your Browser
+
+Navigate to:
+
+```text
+http://localhost:3000
+```
+
+The application automatically redirects

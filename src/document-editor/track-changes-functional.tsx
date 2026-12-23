@@ -18,7 +18,7 @@ const TrackChanges = () => {
         rendereComplete();
     }, [])
     const hostUrl: string =
-        "http://localhost:62529/api/documenteditor/";
+        "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let container = useRef<DocumentEditorContainerComponent>(null);
     let titleBar: TitleBar;
     const onLoadDefault = (): void => {

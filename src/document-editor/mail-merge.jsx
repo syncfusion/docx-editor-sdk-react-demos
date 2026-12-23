@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { DocumentEditorContainerComponent, Toolbar } from '@syncfusion/ej2-react-documenteditor';
@@ -5,11 +6,13 @@ import { TitleBar } from './title-bar';
 import './default.component.css';
 import { mailmerge } from './data';
 import { DialogUtility, Dialog } from '@syncfusion/ej2-react-popups';
+import '@syncfusion/ej2-react-grids';
+import '@syncfusion/ej2-react-navigations';
 import { ListView } from '@syncfusion/ej2-react-lists';
 DocumentEditorContainerComponent.Inject(Toolbar);
 // tslint:disable:max-line-length
 export class MailMerge extends SampleBase {
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     toolbarOptions = ['New', 'Open', 'Separator', 'Undo',
@@ -107,7 +110,7 @@ export class MailMerge extends SampleBase {
                 // let waitingPopUp:HTMLElement = document.getElementById('waiting-popup');
                 // let inActiveDiv:HTMLElement = document.getElementById('popup-overlay');
                 this.showHideWaitingIndicator(true);
-                let baseUrl = 'http://localhost:62529/api/documenteditor/MailMerge';
+                let baseUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/MailMerge';
                 let httpRequest = new XMLHttpRequest();
                 httpRequest.open('POST', baseUrl, true);
                 httpRequest.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');

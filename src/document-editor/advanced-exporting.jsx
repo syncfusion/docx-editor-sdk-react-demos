@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 import { SampleBase } from '../common/sample-base';
@@ -10,7 +11,7 @@ import { defaultDocument } from './data';
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
 export class Export extends SampleBase {
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     handleExportSelection = (args) => {

@@ -29,7 +29,7 @@ var CustomContextMenuView = /** @class */ (function (_super) {
     __extends(CustomContextMenuView, _super);
     function CustomContextMenuView() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         // custom Options Functionality
         _this.handleCustomMenuId = function (item) {
             var id = _this.container.documentEditor.element.id;

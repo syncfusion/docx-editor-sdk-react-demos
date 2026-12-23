@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
@@ -16,7 +17,7 @@ export class TrackChanges extends SampleBase {
             isApplyDisabled: true
         };
     }
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     rendereComplete() {

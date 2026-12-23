@@ -29,7 +29,7 @@ var FormFields = /** @class */ (function (_super) {
     __extends(FormFields, _super);
     function FormFields() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.settings = { showRuler: true };
         _this.fileMenuItemClick = function (args) {
             if (args.item.id) {

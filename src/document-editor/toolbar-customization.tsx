@@ -30,7 +30,7 @@ export class ToolbarCustomization extends SampleBase<{}, {}> {
         'Find',
         'LocalClipboard',
         'RestrictEditing'];
-    private hostUrl: string = 'http://localhost:62529/api/documenteditor/';
+    private hostUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     public container: DocumentEditorContainerComponent;
     public multiSelect: MultiSelectComponent;
     public titleBar: TitleBar;

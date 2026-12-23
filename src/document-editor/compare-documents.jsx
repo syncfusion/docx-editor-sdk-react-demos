@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { DocumentEditorContainerComponent } from '@syncfusion/ej2-react-documenteditor';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
+import '../common/sample-base';
 import './default.component.css';
 import { originalDocument, revisedDocument } from './data';
 class CompareDocuments extends React.Component {
@@ -8,7 +9,7 @@ class CompareDocuments extends React.Component {
     editorRef2 = React.createRef();
     //Utilise the correct Service URL where the Import and CompareDocument Web APIs are hosted.
     //If you choose to use localhost, please update the URL below to 'http://localhost:62870/api/DocumentEditor/';
-    serviceUrl = 'http://localhost:62529/api/documenteditor/';
+    serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     constructor(props) {
         super(props);
         this.state = {

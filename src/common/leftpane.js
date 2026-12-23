@@ -15,7 +15,7 @@ var __extends = (this && this.__extends) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LeftPane = exports.setSelectList = exports.showAllControls = exports.updateAllControlsButton = void 0;
+exports.LeftPane = exports.setSelectList = void 0;
 var React = require("react");
 var ej2_base_1 = require("@syncfusion/ej2-base");
 var ej2_react_lists_1 = require("@syncfusion/ej2-react-lists");
@@ -29,7 +29,6 @@ var isTablet;
 var isPc;
 var sampleOrder = [];
 var controlSampleData = {};
-var documentLibraryControls = ['pdf', 'excel', 'word', 'powerpoint'];
 function viewSwitch(from, to, reverse) {
     var anim = new ej2_base_1.Animation({ duration: 500, timingFunction: 'ease' });
     var controlSamples = (0, ej2_base_1.select)('#controlSamples');
@@ -43,63 +42,16 @@ function viewSwitch(from, to, reverse) {
             from.style.overflowY = '';
             to.style.overflowY = '';
             from.classList.add('sb-hide');
-            updateAllControlsButton();
         }
     });
     anim.animate(to, { name: reverse ? 'SlideLeftIn' : 'SlideRightIn' });
 }
 function showHideControlTree() {
-    if (!component_content_1.isFinalize)
-        return;
     var controlTree = (0, ej2_base_1.select)('#controlTree');
     var controlList = (0, ej2_base_1.select)('#controlSamples');
     var reverse = controlTree.classList.contains('sb-hide');
     reverse ? viewSwitch(controlList, controlTree, reverse) : viewSwitch(controlTree, controlList, reverse);
 }
-function getActiveControlName() {
-    return location.hash.split('/')[2] || 'pdfviewer';
-}
-/**
- * Shows the "All Controls" back button only for document library samples
- * when the sample list (not the control tree) is visible.
- */
-function updateAllControlsButton() {
-    var button = (0, ej2_base_1.select)('#sb-left-back');
-    var controlTree = (0, ej2_base_1.select)('#controlTree');
-    var controlSamples = (0, ej2_base_1.select)('#controlSamples');
-    if (!button || !controlTree || !controlSamples) {
-        return;
-    }
-    var isDocumentLibrarySample = documentLibraryControls.indexOf(getActiveControlName()) !== -1;
-    var isSampleListVisible = controlTree.classList.contains('sb-hide');
-    var isVisible = isDocumentLibrarySample && isSampleListVisible;
-    button.classList.toggle('sb-document-library-back-visible', isVisible);
-    button.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
-    button.tabIndex = isVisible ? 0 : -1;
-    controlSamples.classList.toggle('sb-document-library-samples', isVisible);
-}
-exports.updateAllControlsButton = updateAllControlsButton;
-function selectDocumentLibraryControl() {
-    var controlName = location.hash.split('/')[2];
-    if (documentLibraryControls.indexOf(controlName) === -1) {
-        return;
-    }
-    var control = (0, ej2_base_1.select)('[control-name="' + controlName + '"]');
-    var treeElement = (0, ej2_base_1.select)('#controlTree');
-    if (control && treeElement && treeElement.ej2_instances) {
-        var treeView = treeElement.ej2_instances[0];
-        treeView.selectedNodes = [control.getAttribute('data-uid')];
-        treeView.dataBind();
-    }
-}
-function showAllControls() {
-    selectDocumentLibraryControl();
-    var controlTree = (0, ej2_base_1.select)('#controlTree');
-    if (controlTree && controlTree.classList.contains('sb-hide')) {
-        showHideControlTree();
-    }
-}
-exports.showAllControls = showAllControls;
 function setSelectList() {
     var listItems = document.querySelectorAll('#controlList .e-list-item.e-level-1');
     for (var _i = 0, listItems_1 = listItems; _i < listItems_1.length; _i++) {
@@ -115,8 +67,7 @@ function setSelectList() {
         if (JSON.stringify(data) !== JSON.stringify(samples)) {
             list.dataSource = samples;
         }
-        var routePath = hash.slice(2).join('/').split('?')[0];
-        var selectSample = (0, ej2_base_1.select)('[data-path="' + '/' + routePath + '"]', (0, ej2_base_1.select)('#controlList'));
+        var selectSample = (0, ej2_base_1.select)('[data-path="' + '/' + hash.slice(2).join('/') + '"]', (0, ej2_base_1.select)('#controlList'));
         if (selectSample) {
             if (!(0, ej2_base_1.select)('#controlTree').classList.contains('sb-hide')) {
                 showHideControlTree();
@@ -124,8 +75,6 @@ function setSelectList() {
             list.selectItem(selectSample);
             selectSample.scrollIntoView({ block: "nearest" });
         }
-        var treeControl = (0, ej2_base_1.select)('#controlTree').ej2_instances[0];
-        treeControl.selectedNodes = [control.getAttribute('data-uid')];
     }
     else {
         if ((0, ej2_base_1.select)('#controlList').classList.contains('sb-hide')) {
@@ -133,8 +82,6 @@ function setSelectList() {
         }
         list.selectItem((0, ej2_base_1.select)('[data-path="/grid/overview"]'));
     }
-    selectDocumentLibraryControl();
-    updateAllControlsButton();
 }
 exports.setSelectList = setSelectList;
 var LeftPane = /** @class */ (function (_super) {
@@ -166,14 +113,7 @@ var LeftPane = /** @class */ (function (_super) {
         return _this;
     }
     LeftPane.prototype.componentDidMount = function () {
-        var backButton = (0, ej2_base_1.select)('#sb-left-back');
-        backButton.addEventListener('click', showAllControls);
-        backButton.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                showAllControls();
-            }
-        });
+        (0, ej2_base_1.select)('#sb-left-back').addEventListener('click', showHideControlTree);
     };
     LeftPane.prototype.rendereComplete = function () {
     };
@@ -254,16 +194,9 @@ var LeftPane = /** @class */ (function (_super) {
     LeftPane.prototype.controlSelect = function (arg) {
         (0, component_content_1.selectDefaultTab)();
         var path = (arg.node || arg.item).getAttribute('data-path');
-        var curHashCollection = '/' + location.hash.split('/').slice(2).join('/').split('?')[0];
+        var curHashCollection = '/' + location.hash.split('/').slice(2).join('/');
         if (path) {
             this.controlListRefresh(arg.node || arg.item);
-            if (arg.node) {
-                var selectedControlName = arg.node.getAttribute('control-name');
-                var activeControlName = location.hash.split('/')[2];
-                if (selectedControlName && selectedControlName === activeControlName && documentLibraryControls.indexOf(selectedControlName) !== -1) {
-                    return;
-                }
-            }
             if (path !== curHashCollection) {
                 isMobile = window.matchMedia('(max-width:550px)').matches;
                 isTablet = window.matchMedia('(min-width:600px) and (max-width: 850px)').matches;
@@ -286,7 +219,7 @@ var LeftPane = /** @class */ (function (_super) {
         return (React.createElement("div", { className: 'sb-control-navigation' },
             React.createElement(ej2_react_navigations_1.TreeViewComponent, { id: 'controlTree', cssClass: "sb-hide", nodeClicked: this.controlSelect = this.controlSelect.bind(this), className: 'e-view', fields: this.treeFields, nodeTemplate: this.nodeTemplate, ref: function (t) { return _this.treeControl = t; } }),
             React.createElement("div", { id: "controlSamples", className: "e-view" },
-                React.createElement("div", { id: "sb-left-back", className: "back", role: "button", "aria-label": "All Controls", "aria-hidden": "true", tabIndex: -1 },
+                React.createElement("div", { id: "sb-left-back", className: "back" },
                     React.createElement("div", { className: "sb-icons sb-icon-Back" }),
                     React.createElement("div", { className: 'control-name' }, "All Controls")),
                 React.createElement(ej2_react_lists_1.ListViewComponent, { id: 'controlList', select: this.controlSelect, actionComplete: setSelectList, className: 'e-view sb-control-list-top', fields: this.fields, dataSource: this.controlSampleData[location.hash.split('/')[2]] || this.controlSampleData.grid, groupTemplate: this.groupTemlate, template: this.template, ref: function (l) { return _this.listControl = l; } }))));

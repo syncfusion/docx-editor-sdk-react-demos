@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
@@ -5,6 +6,7 @@ import { DocumentEditorContainerComponent, Toolbar, Ribbon } from '@syncfusion/e
 import { TitleBar } from './title-bar';
 import { DialogUtility, createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups';
 import './default.component.css';
+import './data';
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
 const Comments = () => {
@@ -12,7 +14,7 @@ const Comments = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    let hostUrl = "http://localhost:62529/api/documenteditor/";
+    let hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     let mentionData = [
         { "Name": "Selma Rose", "Eimg": "3", "EmailId": "selma@mycompany.com" },
         { "Name": "Russo Kay", "Eimg": "8", "EmailId": "russo@mycompany.com" },

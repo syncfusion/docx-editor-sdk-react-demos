@@ -14,7 +14,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
             if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
             if (y = 0, t) op = [op[0] & 2, t.value];
             switch (op[0]) {
@@ -54,7 +54,7 @@ var CompareDocumentsFunctional = function () {
     var _c = (0, react_1.useState)(true), showResult = _c[0], setShowResult = _c[1];
     var _d = (0, react_1.useState)(false), compareClicked = _d[0], setCompareClicked = _d[1];
     var _e = (0, react_1.useState)(false), showRevisions = _e[0], setShowRevisions = _e[1];
-    var serviceUrl = 'http://localhost:62529/api/documenteditor/';
+    var serviceUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     var openFileInEditor = function (file, editorRef) { return __awaiter(void 0, void 0, void 0, function () {
         var reader, formData, response, sfdtString, sfdtObject, e_1;
         var _a;

@@ -33,7 +33,7 @@ var BindUIToDocument = /** @class */ (function (_super) {
     function BindUIToDocument() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
         _this.placeHolderPrefix = 'placeHolder_';
-        _this.hostUrl = 'http://localhost:62529/api/documenteditor/';
+        _this.hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
         _this.settings = { showRuler: true };
         _this.onWrapText = function (text) {
             var content = '';

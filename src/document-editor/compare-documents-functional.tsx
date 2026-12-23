@@ -21,7 +21,7 @@ const CompareDocumentsFunctional = () => {
   const [compareClicked, setCompareClicked] = useState(false);
   const [showRevisions, setShowRevisions] = useState(false);
   
-  let serviceUrl: string = 'http://localhost:62529/api/documenteditor/'; 
+  let serviceUrl: string = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/'; 
 
   const openFileInEditor = async (
     file: File,

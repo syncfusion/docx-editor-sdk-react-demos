@@ -17,7 +17,7 @@ import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups'
 
 
 const hostUrl =
-  'http://localhost:62529/api/documenteditor/';
+  'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
 
 const languageData = [
   { text: 'English', value: 1033 },

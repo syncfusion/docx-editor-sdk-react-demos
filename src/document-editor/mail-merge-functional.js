@@ -17,7 +17,7 @@ var MailMerge = function () {
         (0, sample_base_1.updateSampleSection)();
         rendereComplete();
     }, []);
-    var hostUrl = "http://localhost:62529/api/documenteditor/";
+    var hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     var container = (0, react_1.useRef)(null);
     var titleBar;
     var onWrapText = function (text) {
@@ -249,7 +249,7 @@ var MailMerge = function () {
                 // let waitingPopUp:HTMLElement = document.getElementById('waiting-popup');
                 // let inActiveDiv:HTMLElement = document.getElementById('popup-overlay');
                 showHideWaitingIndicator(true);
-                var baseUrl = "http://localhost:62529/api/documenteditor/MailMerge";
+                var baseUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/MailMerge";
                 var httpRequest = new XMLHttpRequest();
                 httpRequest.open("POST", baseUrl, true);
                 httpRequest.setRequestHeader("Content-Type", "application/json;charset=UTF-8");

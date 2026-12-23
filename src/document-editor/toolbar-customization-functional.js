@@ -38,7 +38,7 @@ var ToolbarCustomization = function () {
         "LocalClipboard",
         "RestrictEditing",
     ];
-    var hostUrl = "http://localhost:62529/api/documenteditor/";
+    var hostUrl = "https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/";
     var container = (0, react_1.useRef)(null);
     var multiSelect = (0, react_1.useRef)(null);
     var titleBar;

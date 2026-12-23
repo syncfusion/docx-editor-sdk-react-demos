@@ -3,16 +3,19 @@
         "outDir": "./dist/",
         "sourceMap": true,
         "noImplicitAny": false,
+        "skipLibCheck": true,
+        "resolveJsonModule": true,
         "module": "commonjs",
         "target": "es5",
         "jsx": "react",
-        "skipLibCheck": true,
         "lib": ["es5", "es6","es2015.promise", "dom"]
     },
     "include": [
         "./src/**/*"
     ],
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "build-assets"
     ]
 }
+

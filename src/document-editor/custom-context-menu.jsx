@@ -1,6 +1,8 @@
+import 'react-dom';
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { DocumentEditorContainerComponent, Toolbar, Ribbon } from '@syncfusion/ej2-react-documenteditor';
+import '@syncfusion/ej2-navigations';
 import { TitleBar } from './title-bar';
 import './default.component.css';
 import { defaultDocument } from './data';
@@ -8,7 +10,7 @@ import { createSpinner, showSpinner, hideSpinner } from '@syncfusion/ej2-popups'
 DocumentEditorContainerComponent.Inject(Toolbar, Ribbon);
 // tslint:disable:max-line-length
 export class CustomContextMenuView extends SampleBase {
-    hostUrl = 'http://localhost:62529/api/documenteditor/';
+    hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     container;
     titleBar;
     rendereComplete() {

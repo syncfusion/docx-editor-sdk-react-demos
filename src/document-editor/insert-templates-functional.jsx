@@ -1,3 +1,4 @@
+import 'react-dom';
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { updateSampleSection } from '../common/sample-base';
@@ -81,7 +82,7 @@ const InsertTemplatesFunctional = () => {
         updateSampleSection();
         rendereComplete();
     }, []);
-    const hostUrl = 'http://localhost:62529/api/documenteditor/';
+    const hostUrl = 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/';
     const [viewTemplateName, setViewTemplateName] = useState("Preview Template");
     const container = useRef(null);
     const listRef = useRef(null);

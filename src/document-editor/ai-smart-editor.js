@@ -14,7 +14,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
             if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
             if (y = 0, t) op = [op[0] & 2, t.value];
             switch (op[0]) {
@@ -468,7 +468,7 @@ function SmartEditor() {
     return (React.createElement(React.Fragment, null,
         React.createElement("div", { id: 'container', style: { height: "100%", width: "100%" } },
             React.createElement("div", { id: "documenteditor_titlebar", className: "e-de-ctn-title" }),
-            React.createElement(ej2_react_documenteditor_1.DocumentEditorContainerComponent, { ref: container, id: 'DocumentEditor', style: { height: "99%", width: "100%" }, enableToolbar: true, height: '99%', width: '100%', serviceUrl: 'http://localhost:62529/api/documenteditor/' },
+            React.createElement(ej2_react_documenteditor_1.DocumentEditorContainerComponent, { ref: container, id: 'DocumentEditor', style: { height: "99%", width: "100%" }, enableToolbar: true, height: '99%', width: '100%', serviceUrl: 'https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/' },
                 React.createElement(ej2_react_popups_1.DialogComponent, { id: 'dialog', ref: function (dialogRef) { return dialog = dialogRef; }, header: 'AI Rephrase', showCloseIcon: true, content: document.getElementById("splitter"), buttons: [
                         {
                             click: function () {
